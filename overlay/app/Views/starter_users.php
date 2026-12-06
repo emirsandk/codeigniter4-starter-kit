@@ -1,0 +1,7 @@
+<?php $tr = session()->get('starter_locale') === 'tr'; ?>
+<!doctype html><html lang="<?= $tr ? 'tr' : 'en' ?>" data-bs-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $tr ? 'Kullanıcılar' : 'Users' ?></title><link rel="stylesheet" href="<?= esc(base_url('starter/dashboard.css'),'attr') ?>"><script src="<?= esc(base_url('starter/theme.js'),'attr') ?>" defer></script></head><body>
+<header class="topbar"><a href="<?= esc(site_url('dashboard'),'attr') ?>">← <?= $tr ? 'Genel bakış' : 'Overview' ?></a><button id="theme-toggle" type="button" aria-label="Toggle theme">◐</button></header>
+<main><h1><?= $tr ? 'Kullanıcılar' : 'Users' ?></h1><p><?= $tr ? 'Salt okunur kullanıcı listesi' : 'Read-only user directory' ?></p><section class="card table-wrap"><table><thead><tr><th>ID</th><th><?= $tr ? 'Kullanıcı adı' : 'Username' ?></th><th><?= $tr ? 'Durum' : 'Status' ?></th></tr></thead><tbody>
+<?php foreach ($users as $user): ?><tr><td><?= esc((string) $user->id) ?></td><td><?= esc($user->username ?? '') ?></td><td><?= $user->active ? ($tr ? 'Aktif' : 'Active') : ($tr ? 'Pasif' : 'Inactive') ?></td></tr><?php endforeach ?>
+<?php if ($users === []): ?><tr><td colspan="3"><?= $tr ? 'Kullanıcı bulunamadı' : 'No users found' ?></td></tr><?php endif ?>
+</tbody></table><div class="pagination"><?= $pager->links('starter_users') ?></div></section></main></body></html>
